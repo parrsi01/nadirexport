@@ -110,11 +110,12 @@ a {
 }
 
 .brand-lockup {
+  position: relative;
   display: block;
   width: clamp(13rem, 20vw, 16rem);
   height: 4.35rem;
   overflow: hidden;
-  background: var(--forest-900);
+  background: transparent;
   text-decoration: none;
 }
 
@@ -124,6 +125,10 @@ a {
   height: 100%;
   object-fit: cover;
   object-position: center 52%;
+  filter: saturate(0.9) contrast(1.06);
+  mix-blend-mode: lighten;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%);
 }
 
 .brand-lockup-footer {
