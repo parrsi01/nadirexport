@@ -32,6 +32,7 @@ app = [
     "templates/*.html",
     "templates/error/*.html",
     "static/css/*.css",
+    "static/images/*.png",
     "static/js/*.js",
 ]
 
