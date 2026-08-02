@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Contact | Nadir Export{% endblock %}
+
+{% block content %}
+  <section class="page-hero section-dark">
+    <div class="shell narrow-content">
+      <p class="eyebrow">Contact Nadir Export</p>
+      <h1>Bring the next requirement into focus.</h1>
+      <p class="page-lede">Share the material, market, and timing you are working with.</p>
+    </div>
+  </section>
+
+  <section class="section section-light">
+    <div class="shell contact-grid">
+      <div class="contact-aside">
+        <p class="eyebrow eyebrow-dark">A considered first step</p>
+        <h2>Good sourcing starts with the right context.</h2>
+        <p>
+          The form is included as a secure, validated starting point. Delivery and storage integrations
+          will be enabled after the approved business channels are provided.
+        </p>
+      </div>
+      <div>
+        <form class="contact-form" method="post" novalidate>
+          {{ form.hidden_tag() }}
+          <div class="form-field">
+            {{ form.name.label }}
+            {{ form.name(class="form-control", autocomplete="name", required=true) }}
+            {% for error in form.name.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+          </div>
+          <div class="form-field">
+            {{ form.email.label }}
+            {{ form.email(class="form-control", autocomplete="email", required=true) }}
+            {% for error in form.email.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+          </div>
+          <div class="form-field">
+            {{ form.company.label }}
+            {{ form.company(class="form-control", autocomplete="organization") }}
+            {% for error in form.company.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+          </div>
+          <div class="form-field">
+            {{ form.message.label }}
+            {{ form.message(class="form-control form-control-message", rows=6, required=true) }}
+            {% for error in form.message.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+          </div>
+          {{ form.submit(class="button button-dark") }}
+          <p class="form-note">No message is stored or sent by this starter until a delivery provider is configured.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+{% endblock %}

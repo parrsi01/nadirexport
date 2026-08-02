@@ -1,0 +1,15 @@
+.git
+.github
+.env
+.env.*
+!.env.example
+.venv
+__pycache__
+.pytest_cache
+.ruff_cache
+instance
+secrets
+*.pem
+*.key
+*.p12
+*.pfx

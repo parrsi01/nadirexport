@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Service unavailable | Nadir Export{% endblock %}
+
+{% block content %}
+  <section class="page-hero section-dark error-page">
+    <div class="shell narrow-content">
+      <p class="eyebrow">500</p>
+      <h1>We could not complete that request.</h1>
+      <p class="page-lede">Please try again shortly or return to the home page.</p>
+      <a class="button button-primary" href="{{ url_for('main.home') }}">Return home</a>
+    </div>
+  </section>
+{% endblock %}

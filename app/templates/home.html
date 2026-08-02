@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Nadir Export | Materials with direction{% endblock %}
+
+{% block content %}
+  <section class="hero section-dark">
+    <div class="shell hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">International materials trading</p>
+        <h1>Move materials with clarity, confidence, and reach.</h1>
+        <p class="hero-lede">
+          Nadir Export connects reliable construction-material supply with the markets that build,
+          bringing a disciplined, partnership-led approach to every movement.
+        </p>
+        <div class="button-row">
+          <a class="button button-primary" href="{{ url_for('main.products') }}">Explore materials</a>
+          <a class="text-link text-link-light" href="{{ url_for('main.about') }}">Discover Nadir <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-art-ring hero-art-ring-one"></div>
+        <div class="hero-art-ring hero-art-ring-two"></div>
+        <div class="hero-art-planks"></div>
+        <div class="hero-art-caption">
+          <span>Supply</span>
+          <span>→</span>
+          <span>Demand</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-light">
+    <div class="shell split-intro">
+      <div>
+        <p class="eyebrow eyebrow-dark">The Nadir approach</p>
+        <h2>A steadier way to source what construction needs.</h2>
+      </div>
+      <div class="section-copy">
+        <p>
+          Clear communication, dependable partners, and a global mindset create a better path from
+          origin to destination.
+        </p>
+        <a class="text-link" href="{{ url_for('main.about') }}">Read our story <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="material-band" aria-labelledby="material-heading">
+    <div class="shell material-band-inner">
+      <div>
+        <p class="eyebrow eyebrow-gold">Our focus</p>
+        <h2 id="material-heading">Materials selected for the work ahead.</h2>
+      </div>
+      <div class="material-list">
+        <a class="material-link" href="{{ url_for('main.products') }}#lumber"><span>01</span> Lumber</a>
+        <a class="material-link" href="{{ url_for('main.products') }}#porcelain-tile"><span>02</span> Porcelain tile</a>
+        <a class="material-link" href="{{ url_for('main.products') }}#ceramic-tile"><span>03</span> Ceramic tile</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-ivory">
+    <div class="shell callout">
+      <p class="eyebrow eyebrow-dark">Start a conversation</p>
+      <h2>Tell us what the next project requires.</h2>
+      <a class="button button-dark" href="{{ url_for('main.contact') }}">Contact Nadir Export</a>
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b3028">
+    <meta name="description" content="Nadir Export connects construction-material supply with international demand.">
+    <title>{% block title %}Nadir Export{% endblock %}</title>
+    <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
+    <script src="{{ url_for('static', filename='js/site.js') }}" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="wordmark" href="{{ url_for('main.home') }}" aria-label="Nadir Export home">
+          <span class="wordmark-main">NADIR</span>
+          <span class="wordmark-rule" aria-hidden="true"></span>
+          <span class="wordmark-sub">EXPORT</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+          <span class="sr-only">Toggle navigation</span>
+          <span aria-hidden="true">Menu</span>
+        </button>
+        <nav id="primary-nav" class="site-nav" aria-label="Primary navigation">
+          <a href="{{ url_for('main.home') }}" {% if request.endpoint == 'main.home' %}aria-current="page"{% endif %}>Home</a>
+          <a href="{{ url_for('main.about') }}" {% if request.endpoint == 'main.about' %}aria-current="page"{% endif %}>About</a>
+          <a href="{{ url_for('main.products') }}" {% if request.endpoint == 'main.products' %}aria-current="page"{% endif %}>Products</a>
+          <a class="nav-cta" href="{{ url_for('main.contact') }}" {% if request.endpoint == 'main.contact' %}aria-current="page"{% endif %}>Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="shell flash-stack" role="status" aria-live="polite">
+            {% for category, message in messages %}
+              <p class="flash flash-{{ category }}">{{ message }}</p>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-grid">
+        <div>
+          <a class="wordmark wordmark-footer" href="{{ url_for('main.home') }}" aria-label="Nadir Export home">
+            <span class="wordmark-main">NADIR</span>
+            <span class="wordmark-rule" aria-hidden="true"></span>
+            <span class="wordmark-sub">EXPORT</span>
+          </a>
+          <p class="footer-note">Construction-material sourcing, shaped by clarity and trust.</p>
+        </div>
+        <div class="footer-links">
+          <a href="{{ url_for('main.about') }}">About</a>
+          <a href="{{ url_for('main.products') }}">Products</a>
+          <a href="{{ url_for('main.contact') }}">Contact</a>
+        </div>
+        <p class="footer-meta">© {{ now_year }} Nadir Export. Website starter.</p>
+      </div>
+    </footer>
+  </body>
+</html>

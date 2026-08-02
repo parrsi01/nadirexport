@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Products | Nadir Export{% endblock %}
+
+{% block content %}
+  <section class="page-hero section-dark">
+    <div class="shell narrow-content">
+      <p class="eyebrow">Product focus</p>
+      <h1>Material categories with room for the right specification.</h1>
+      <p class="page-lede">A focused starting point for the product information that will shape the full site.</p>
+    </div>
+  </section>
+
+  <section class="section section-light">
+    <div class="shell product-grid">
+      {% for product in product_groups %}
+        <article id="{{ product.name|lower|replace(' ', '-') }}" class="product-card">
+          <div class="product-swatch product-swatch-{{ product.tone }}" aria-hidden="true">
+            <span>{{ "%02d"|format(loop.index) }}</span>
+          </div>
+          <div class="product-card-body">
+            <p class="eyebrow eyebrow-dark">Category {{ "%02d"|format(loop.index) }}</p>
+            <h2>{{ product.name }}</h2>
+            <p>{{ product.description }}</p>
+            <a class="text-link" href="{{ url_for('main.contact') }}">Discuss this category <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="section section-ivory">
+    <div class="shell split-intro">
+      <div>
+        <p class="eyebrow eyebrow-dark">Product information</p>
+        <h2>Specifications come next.</h2>
+      </div>
+      <div class="section-copy">
+        <p>
+          The site structure is ready for approved product details, images, certifications, packaging,
+          and destination requirements when they are available.
+        </p>
+      </div>
+    </div>
+  </section>
+{% endblock %}

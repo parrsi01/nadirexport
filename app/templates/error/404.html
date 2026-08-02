@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Page not found | Nadir Export{% endblock %}
+
+{% block content %}
+  <section class="page-hero section-dark error-page">
+    <div class="shell narrow-content">
+      <p class="eyebrow">404</p>
+      <h1>This page is not on the route.</h1>
+      <p class="page-lede">The address may have changed. Return to the home page to continue.</p>
+      <a class="button button-primary" href="{{ url_for('main.home') }}">Return home</a>
+    </div>
+  </section>
+{% endblock %}

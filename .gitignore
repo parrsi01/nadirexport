@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.Python
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.playwright-cli/
+output/
+.coverage
+htmlcov/
+
+# Environments and local runtime state
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+instance/*
+!instance/.gitkeep
+
+# Credentials, certificates, and private keys
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+credentials.json
+
+# Tooling and OS files
+.DS_Store
+.idea/
+.vscode/
+*.log
+dist/
+build/
+*.egg-info/
