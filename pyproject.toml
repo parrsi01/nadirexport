@@ -20,7 +20,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = [
     "pip-audit==2.8.0",
-    "pytest==8.3.5",
+    "pytest==9.0.3",
     "ruff==0.11.2",
 ]
 
@@ -32,6 +32,7 @@ app = [
     "templates/*.html",
     "templates/error/*.html",
     "static/css/*.css",
+    "static/images/*.png",
     "static/js/*.js",
 ]
 
